@@ -57,6 +57,14 @@ export default function AuthForm({mode,searchParams}:{mode:"login"|"signup";sear
     if(!termsAccepted){setMessage("You must agree to the Terms of Service and Privacy Policy to continue.");return;}
     const{data,error}=await supabase.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:`${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,data:{username:username.trim().toLowerCase(),terms_accepted_at:new Date().toISOString()}}});
     if(error)throw error;
+    // Supabase intentionally returns an obfuscated success for an existing email.
+    // An empty identities array means no new signup confirmation was sent.
+    if(!data.session&&data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){
+     setOtp(false);
+     setCodeDigits(["","","","","",""]);
+     setMessage("We couldn't start a new account with this email. If you already have an account, sign in to receive a sign-in code. If you use Google, choose Continue with Google. Otherwise, try a different email.");
+     return;
+    }
     if(data.session){
      const{error:passwordError}=await supabase.auth.signInWithPassword({email:email.trim(),password});
      if(passwordError)throw passwordError;
