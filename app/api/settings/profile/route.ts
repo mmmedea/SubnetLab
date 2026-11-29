@@ -56,7 +56,9 @@ export async function PATCH(request: Request) {
       update.avatar_url = null;
     } else if (typeof value.avatarUrl === "string" && value.avatarUrl.length <= 2048) {
       const expectedBase = new URL(supabase.storage.from("avatars").getPublicUrl(`${user.id}/`).data.publicUrl);
-      const candidate = new URL(value.avatarUrl);
+      let candidate: URL;
+      try { candidate = new URL(value.avatarUrl); }
+      catch { return NextResponse.json({ error: "Invalid profile image URL." }, { status: 400 }); }
       const expectedPath = expectedBase.pathname.endsWith("/") ? expectedBase.pathname : expectedBase.pathname + "/";
       if (candidate.origin !== expectedBase.origin || !candidate.pathname.startsWith(expectedPath)) {
         return NextResponse.json({ error: "Choose a profile image stored in your own avatar folder." }, { status: 400 });
