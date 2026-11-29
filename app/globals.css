@@ -341,3 +341,5 @@ html[data-theme="light"] .settings-modal{background:#fff}html[data-theme="light"
 .auth-legal-close{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(148,163,184,.3);border-radius:9px;background:transparent;color:#f1f5f9;font-size:24px;line-height:1;cursor:pointer}
 .auth-legal-frame{display:block;flex:1;width:100%;min-height:0;border:0;background:#0b1423}
 @media(max-width:520px){.auth-legal-backdrop{padding:10px}.auth-legal-dialog{height:86dvh;border-radius:12px}}
+
+.planner-actions{margin-top:18px}
