@@ -97,11 +97,18 @@ export default function AuthForm({mode,searchParams}:{mode:"login"|"signup";sear
    const supabase=createClient();
    const{error}=await supabase.auth.verifyOtp({email:email.trim(),token:code,type:"signup"});
    if(error)throw error;
-   const{error:passwordError}=await supabase.auth.signInWithPassword({email:email.trim(),password});
-   if(passwordError)throw new Error("Email confirmed, but password sign-in failed. Please return to sign in.");
-   await startEmailOtp(supabase);
-  }catch(err){const raw=(err as {message?:string})?.message?.toLowerCase()||"";setMessage(raw.includes("expired")?"This code has expired. Request a new code to continue.":"Invalid verification code. Please check your email and try again.");}
-  finally{setBusy(false);}
+   // A verified signup email is the first email factor for this new account.
+   // The initial signup session is trusted once its server-created password timestamp exists.
+   const{data:verified,error:sessionError}=await supabase.rpc("is_email_otp_session_verified");
+   if(sessionError)throw sessionError;
+   if(!verified)throw new Error("Your email was confirmed, but the account session could not be verified. Please sign in to continue.");
+   void supabase.rpc("record_auth_audit_event",{p_event:"signup_verified"});
+   window.location.replace(nextPath);
+  }catch(err){
+   const raw=(err as {message?:string})?.message?.toLowerCase()||"";
+   const detail=err instanceof Error?err.message:"The verification request could not be completed.";
+   setMessage(raw.includes("expired")?"This code has expired. Request a new code to continue.":raw.includes("invalid")||raw.includes("token")?"Invalid verification code. Please check your email and try again.":detail);
+  }finally{setBusy(false);}
  }
  async function resendCode(){
   setBusy(true);setMessage("");
