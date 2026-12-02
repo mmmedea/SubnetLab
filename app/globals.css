@@ -373,3 +373,8 @@ html[data-theme="light"] .settings-modal{background:#fff}html[data-theme="light"
 .auth-card .password-checklist{font:12px/1.5 "Space Grotesk",Inter,system-ui,sans-serif;gap:8px 14px}
 .auth-card .auth-forgot{font-size:13px;margin-top:-8px}
 @media(max-width:520px){.auth-card{padding:24px 20px}.auth-card h1{font-size:32px}.auth-card .auth-foot{font-size:12px}}
+
+
+/* Wordmark colors: keep the existing supplied blue/cyan symbol untouched. */
+.brand .brand-word{color:#f4f8ff}
+.brand .brand-word span{color:#568cff}
