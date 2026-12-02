@@ -5,7 +5,7 @@ import { details } from "@/lib/subnet/ipv4";
 const sample = details("192.168.10.0/26");
 
 function Brand() {
-  return <Link className="brand" href="/" aria-label="SubnetLab home"><img className="brand-mark" src="/brand-mark.png" alt="" width="36" height="32" /><span className="brand-word">Subnet<span>Lab</span></span></Link>;
+  return <Link className="brand" href="/" aria-label="SubnetLab home"><img className="brand-mark" src="/logo.svg" alt="" width="36" height="32" /><span className="brand-word">Subnet<span>Lab</span></span></Link>;
 }
 
 const features = [
