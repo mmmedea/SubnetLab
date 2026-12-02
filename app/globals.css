@@ -378,3 +378,78 @@ html[data-theme="light"] .settings-modal{background:#fff}html[data-theme="light"
 /* Wordmark colors: keep the existing supplied blue/cyan symbol untouched. */
 .brand .brand-word{color:#f4f8ff}
 .brand .brand-word span{color:#568cff}
+
+
+/* Workspace readability floor: keep secondary and utility copy at a comfortable size. */
+.workspace-main .muted,
+.workspace-main small,
+.workspace-main .eyebrow,
+.workspace-main .field-label,
+.workspace-main .nav-label,
+.workspace-main .table th,
+.workspace-main .table td,
+.workspace-main .side-bottom,
+.workspace-main .settings-note,
+.workspace-main .settings-alert,
+.workspace-main .settings-toast,
+.workspace-main .settings-field,
+.workspace-main .settings-card>header p,
+.workspace-main .settings-card>footer,
+.workspace-main .settings-avatar p,
+.workspace-main .settings-provider p,
+.workspace-main .settings-toggle-row p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.workspace-main .eyebrow,
+.workspace-main .field-label,
+.workspace-main .nav-label,
+.workspace-main .table th {
+  letter-spacing: .08em;
+}
+.workspace-main .table th {font-weight:700}
+.workspace-main .table td {font-family:"Space Mono",ui-monospace,monospace}
+.workspace-main .button {font-size:14px;min-height:44px;padding:10px 16px}
+.workspace-main .input,
+.workspace-main select,
+.workspace-main textarea {font-size:15px}
+.workspace-main .lead {font-size:15px;line-height:1.75}
+
+/* Planner export actions have enough room for their labels and never collapse to icon width. */
+.planner-save-actions {
+  display:grid;
+  grid-template-columns:minmax(160px,1fr) minmax(132px,auto) minmax(150px,auto);
+  align-items:stretch;
+  gap:12px;
+  margin-top:18px;
+}
+.planner-save-actions .input {min-width:0;min-height:48px}
+.planner-save-actions .button {
+  min-width:132px;
+  min-height:48px;
+  padding:11px 18px;
+  justify-content:center;
+  gap:10px;
+  white-space:nowrap;
+  font-size:15px;
+}
+.planner-save-actions .planner-copy-button {
+  min-width:150px;
+  background:rgba(53,231,255,.1);
+  border-color:rgba(53,231,255,.45);
+  color:#e8fbff;
+}
+.planner-save-actions .planner-copy-button:hover {
+  background:rgba(53,231,255,.18);
+  border-color:#35e7ff;
+}
+@media(max-width:760px) {
+  .planner-save-actions {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .planner-save-actions .input {grid-column:1/-1}
+  .planner-save-actions .button {width:100%}
+}
+@media(max-width:420px) {
+  .planner-save-actions {grid-template-columns:1fr}
+  .planner-save-actions .input {grid-column:auto}
+  .planner-save-actions .button {min-height:50px}
+}
