@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Brand from "@/components/brand/Brand";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
@@ -36,7 +37,7 @@ export default function ResetPasswordPage() {
   return (
     <main className="auth-wrap">
       <section className="auth-card">
-        <Link className="brand" href="/">Subnet<span>Lab</span></Link>
+        <Brand />
         <p className="eyebrow">ACCOUNT RECOVERY</p>
         <h1>Choose a new password</h1>
         <p className="muted">Your six-digit recovery code has been verified. Create a new password for your SubnetLab account.</p>

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Brand from "@/components/brand/Brand";
 import {useEffect,useRef,useState} from "react";
 import {useRouter} from "next/navigation";
 import {Eye,EyeOff} from "lucide-react";
@@ -126,7 +127,7 @@ export default function AuthForm({mode,searchParams}:{mode:"login"|"signup";sear
   }catch{setMessage("Google sign-in was canceled or failed. Please try again.");setBusy(false);}
  }
  return <main className="auth-wrap"><section className="auth-card">
-  <Link className="brand" href="/" aria-label="SubnetLab home"><img className="brand-mark" src="/logo.svg" alt="" width="36" height="32"/><span className="brand-word">Subnet<span>Lab</span></span></Link>
+  <Brand />
   <p className="eyebrow">PRIVATE NETWORK WORKSPACE</p>
   <h1>{otp?"Verify your email":mode==="login"?"Welcome back":"Create your account"}</h1>
   <p className="muted">{otp?"Enter the 6-digit code sent to "+email:mode==="login"?"Sign in to continue to your network workspace.":"Create an account to save and manage your network plans."}</p>{otp&&<p className="auth-notice" role="note">If you don’t see the email, check Spam, Junk, Promotions, and All Mail. Confirm that your email address is correct. Delivery may take a few minutes.</p>}

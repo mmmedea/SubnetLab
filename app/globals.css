@@ -343,3 +343,38 @@ html[data-theme="light"] .settings-modal{background:#fff}html[data-theme="light"
 @media(max-width:520px){.auth-legal-backdrop{padding:10px}.auth-legal-dialog{height:86dvh;border-radius:12px}}
 
 .planner-actions{margin-top:18px}
+
+
+/* Shared authentication typography, sizing, spacing, and button alignment */
+.auth-card,
+.auth-card :where(h1,h2,h3,p,label,small,a,button,span,strong){font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+.auth-card{width:min(100%,480px)}
+.auth-card h1{font-size:clamp(32px,4vw,38px);line-height:1.12;letter-spacing:-.045em;margin:14px 0 10px}
+.auth-card>.muted{font-size:14px;line-height:1.65;margin:0 0 20px;color:#b6c7df}
+.auth-card .eyebrow{font-family:"Space Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.12em}
+.auth-card form{display:grid;gap:18px}
+.auth-card form label{font-size:14px;line-height:1.45;font-weight:600;gap:9px}
+.auth-card .input{min-height:50px;font-size:15px}
+.auth-card .auth-submit{justify-content:center;gap:10px;text-align:center;padding:0 20px;font-size:15px;min-height:52px;margin:0}
+.auth-card .auth-submit span[aria-hidden="true"]{position:absolute;right:18px}
+.auth-card .auth-submit{position:relative}
+.auth-card .secondary-action{display:flex;justify-content:center;align-items:center;min-height:48px;margin:0}
+.auth-card .google-button{margin:0;min-height:52px;justify-content:center;gap:12px}
+.auth-card .auth-divider{margin:20px 0 16px}
+.auth-card .auth-foot{font-size:13px;line-height:1.6;margin:20px 0 0;text-align:center;color:#b4c5dd}
+.auth-card .auth-switch{font:600 13px "Space Grotesk",Inter,system-ui,sans-serif}
+.auth-card .auth-notice,.auth-card .error{font:13px/1.6 "Space Grotesk",Inter,system-ui,sans-serif}
+.auth-card .auth-resend{font-size:13px;margin:0;padding:8px 12px}
+.auth-card .otp-inputs{gap:10px;margin:16px 0 20px}
+.auth-card .otp-inputs .input{font:600 22px "Space Mono",ui-monospace,monospace;text-align:center}
+.auth-card .brand{gap:12px;font-size:22px}
+.auth-card .brand-mark{width:42px;height:38px}
+.brand-compact .brand-mark{width:42px;height:38px}
+.auth-card .password-checklist{font:12px/1.5 "Space Grotesk",Inter,system-ui,sans-serif;gap:8px 14px}
+.auth-card .auth-forgot{font-size:13px;margin-top:-8px}
+@media(max-width:520px){.auth-card{padding:24px 20px}.auth-card h1{font-size:32px}.auth-card .auth-foot{font-size:12px}}
+
+
+/* Wordmark colors: keep the existing supplied blue/cyan symbol untouched. */
+.brand .brand-word{color:#f4f8ff}
+.brand .brand-word span{color:#568cff}

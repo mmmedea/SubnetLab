@@ -1,12 +1,9 @@
 import Link from "next/link";
+import Brand from "@/components/brand/Brand";
 import { ArrowRight, Binary, BookOpen, Calculator, Check } from "lucide-react";
 import { details } from "@/lib/subnet/ipv4";
 
 const sample = details("192.168.10.0/26");
-
-function Brand() {
-  return <Link className="brand" href="/" aria-label="SubnetLab home"><img className="brand-mark" src="/logo.svg" alt="" width="36" height="32" /><span className="brand-word">Subnet<span>Lab</span></span></Link>;
-}
 
 const features = [
   { step: "01 // CALCULATE", icon: Calculator, title: "Instant VLSM & CIDR Engine", body: "Calculate network ranges, subnet masks, host capacity, and VLSM allocations with clear results." },

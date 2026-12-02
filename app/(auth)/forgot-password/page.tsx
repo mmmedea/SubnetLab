@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Brand from "@/components/brand/Brand";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
@@ -86,7 +87,7 @@ export default function ForgotPasswordPage() {
   return (
     <main className="auth-wrap">
       <section className="auth-card">
-        <Link className="brand" href="/">Subnet<span>Lab</span></Link>
+        <Brand />
         <p className="eyebrow">ACCOUNT RECOVERY</p>
         <h1>{step === "request" ? "Reset password" : "Enter your reset code"}</h1>
         <p className="muted">{step === "request"
