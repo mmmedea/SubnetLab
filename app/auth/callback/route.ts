@@ -66,6 +66,29 @@ export async function GET(request: NextRequest) {
     return failed;
   }
 
+  // Google OAuth establishes identity, but it must not bypass SubnetLab's
+  // local-password and email-OTP gate. Send Google users through the same
+  // password setup/confirmation screen before granting workspace access.
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  if (userError || !user) {
+    const failed = NextResponse.redirect(new URL("/login?error=oauth_callback", requestUrl.origin));
+    response.cookies.getAll().forEach((cookie) => failed.cookies.set(cookie));
+    return failed;
+  }
+
+  const isGoogleUser =
+    user.app_metadata?.provider === "google" ||
+    (Array.isArray(user.identities) && user.identities.some((identity) => identity.provider === "google"));
+
+  if (isGoogleUser) {
+    const setupUrl = new URL("/google-password", requestUrl.origin);
+    setupUrl.searchParams.set("next", next);
+    const setup = NextResponse.redirect(setupUrl);
+    response.cookies.getAll().forEach((cookie) => setup.cookies.set(cookie));
+    setup.headers.set("Cache-Control", "private, no-store");
+    return setup;
+  }
+
   response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
