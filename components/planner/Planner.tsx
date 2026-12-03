@@ -32,7 +32,7 @@ function inferBaseCidr(networks:string[]):string{
   const ranges=networks.map(value=>details(value));
   const min=ranges.reduce((value,item)=>item.start<value?item.start:value,ranges[0].start);
   const max=ranges.reduce((value,item)=>item.end>value?item.end:value,ranges[0].end);
-  for(let prefix=0;prefix<=32;prefix++){
+  for(let prefix=32;prefix>=0;prefix--){
     const candidate=details(formatIPv4(min)+"/"+prefix);
     if(candidate.start<=min&&candidate.end>=max)return candidate.network+"/"+candidate.prefix;
   }
@@ -122,7 +122,6 @@ export default function Planner(){
       const importedRanges=imported.map(item=>details(item.network));
       if(importedRanges.some(item=>item.start<base.start||item.end>base.end))throw new Error("One or more imported subnets fall outside the Base Network.");
       const nextRequirements=imported.map(({name,hosts})=>({name,hosts}));
-      const recalculated=vlsm(baseCidr,nextRequirements);
       setCidr(base.network+"/"+base.prefix);
       setReq(nextRequirements);
       setPlanName(file.name.replace(/\.csv$/i,"").replace(/[_-]+/g," ").trim()||"Imported network");
@@ -165,6 +164,7 @@ export default function Planner(){
   }
 
   return <div className="panel planner">
+    <style jsx global>{`\n      .planner .planner-save-actions{display:grid;grid-template-columns:minmax(180px,1fr) repeat(3,minmax(145px,auto));align-items:stretch;gap:14px;margin-top:22px}\n      .planner .planner-save-actions .input,.planner .planner-save-actions .button{min-width:0;min-height:50px}\n      .planner .planner-save-actions .button{padding:12px 20px;justify-content:center;gap:10px;white-space:nowrap;font-size:15px}\n      .planner .planner-file-input{display:none}\n      .planner .planner-upload-button{background:rgba(183,255,42,.09);border-color:rgba(183,255,42,.42);color:#eaffc2}\n      .planner .planner-upload-button:hover{background:rgba(183,255,42,.16);border-color:#b7ff2a}\n      .planner .planner-import-help{margin:12px 2px 0;max-width:78ch}\n      @media(max-width:900px){.planner .planner-save-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.planner .planner-save-actions .input{grid-column:1/-1}}\n      @media(max-width:480px){.planner .planner-save-actions{grid-template-columns:1fr;gap:10px}.planner .planner-save-actions .input{grid-column:auto}.planner .planner-save-actions .button{width:100%;min-height:52px}}\n    `}</style>
     <label className="field-label" htmlFor="cidr">IPV4 NETWORK / CIDR</label>
     <input id="cidr" className="input cidr-input" value={cidr} onChange={e=>setCidr(e.target.value)} spellCheck={false}/>
     {result.error&&<p className="error" role="alert">{result.error}</p>}
