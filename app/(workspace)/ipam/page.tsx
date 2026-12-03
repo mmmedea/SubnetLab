@@ -37,7 +37,7 @@ export default function IpamPage() {
   async function add(event:React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); setSaving(true); setError("");
     const value=address.trim();
-    const ipv4=value.split(".").length===4 && value.split(".").every(part=>/^(0|[1-9]\\d{0,2})$/.test(part)&&Number(part)<=255);
+    const ipv4=value.split(".").length===4 && value.split(".").every(part=>/^(0|[1-9]\d{0,2})$/.test(part)&&Number(part)<=255);
     const groups=value.split(":");
     const compressed=(value.match(/::/g)||[]).length===1;
     const validGroups=groups.filter(Boolean).every(part=>/^[0-9a-fA-F]{1,4}$/.test(part));
