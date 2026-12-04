@@ -25,6 +25,7 @@ export default function AuthForm({mode,searchParams}:{mode:"login"|"signup";sear
  const[otp,setOtp]=useState(false);
  const[codeDigits,setCodeDigits]=useState<string[]>(["","","","","",""]);
  const otpInputs=useRef<Array<HTMLInputElement|null>>([]);
+ const googleInFlight=useRef(false);
  const code=codeDigits.join("");
  const[nextPath,setNextPath]=useState("/dashboard");
  const[resendSeconds,setResendSeconds]=useState(0);
@@ -118,6 +119,9 @@ export default function AuthForm({mode,searchParams}:{mode:"login"|"signup";sear
   finally{setBusy(false);}
  }
  async function google(){
+  // React state updates are asynchronous; use a ref to block same-tick double clicks.
+  if(googleInFlight.current)return;
+  googleInFlight.current=true;
   setBusy(true);setMessage("");
   try{
    // PKCE stores its code verifier in browser storage scoped to the current
@@ -143,6 +147,7 @@ export default function AuthForm({mode,searchParams}:{mode:"login"|"signup";sear
   }catch(err){
    const detail = err instanceof Error ? err.message : "Google sign-in could not start.";
    setMessage(detail);
+   googleInFlight.current=false;
    setBusy(false);
   }
  }
