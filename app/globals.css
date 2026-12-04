@@ -571,3 +571,31 @@ html[data-theme="light"] .settings-modal{background:#fff}html[data-theme="light"
 :root[data-theme="light"] .hero .panel:before,:root[data-theme="light"] .hero .panel:after{display:none}
 :root[data-theme="light"] .panel:focus-within{border-color:#9ccbd0}
 :root[data-theme="light"] ::selection{background:#bce5e8;color:#172337}
+
+
+/* Settings-specific surfaces and controls */
+:root[data-theme="light"] .settings-page,:root[data-theme="light"] .settings-heading,
+:root[data-theme="light"] .settings-content,:root[data-theme="light"] .settings-stack{color:#172337}
+:root[data-theme="light"] .settings-card,:root[data-theme="light"] .settings-card-body,
+:root[data-theme="light"] .settings-nav,:root[data-theme="light"] .settings-modal{
+ background:#fff!important;color:#172337;border-color:#dce4ee;
+}
+:root[data-theme="light"] .settings-card>header,
+:root[data-theme="light"] .settings-card>footer,
+:root[data-theme="light"] .settings-provider,
+:root[data-theme="light"] .settings-toggle-row{border-color:#e2e8f0}
+:root[data-theme="light"] .settings-card h2,:root[data-theme="light"] .settings-card b,
+:root[data-theme="light"] .settings-modal h2{color:#172337}
+:root[data-theme="light"] .settings-card p,:root[data-theme="light"] .settings-card span,
+:root[data-theme="light"] .settings-field>span,:root[data-theme="light"] .settings-note,
+:root[data-theme="light"] .settings-modal p{color:#52627a}
+:root[data-theme="light"] .settings-field input,:root[data-theme="light"] .settings-field textarea,
+:root[data-theme="light"] .settings-field select,:root[data-theme="light"] .settings-password input{
+ color:#172337;background:#fff;border-color:#cbd5e1;
+}
+:root[data-theme="light"] .settings-switch{background:#cbd5e1}
+:root[data-theme="light"] .settings-switch.on{background:#087f8c}
+:root[data-theme="light"] .settings-danger{color:#b42332;background:#fff;border-color:#e5aab0}
+:root[data-theme="light"] .settings-danger:hover{color:#991b1b;background:#fff1f2;border-color:#e5aab0}
+:root[data-theme="light"] .settings-modal-backdrop{background:rgba(23,35,55,.34)}
+:root[data-theme="light"] .settings-toast{color:#075e68;background:#eaf5f6;border-color:#b9dfe2}
