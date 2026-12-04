@@ -120,11 +120,24 @@ export default function AuthForm({mode,searchParams}:{mode:"login"|"signup";sear
  async function google(){
   setBusy(true);setMessage("");
   try{
-   const{data,error}=await createClient().auth.signInWithOAuth({provider:"google",options:{redirectTo:`${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}${mode==="signup"?"&terms=1":""}`,queryParams:{prompt:"select_account"},skipBrowserRedirect:true}});
+   // Always send production OAuth through the canonical SubnetLab domain.
+   // This prevents Supabase from returning users to an outdated Site URL or
+   // a deployment preview instead of the current workspace.
+   const oauthOrigin = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? window.location.origin
+    : "https://subnetlab.vercel.app";
+   const callback = new URL("/auth/callback", oauthOrigin);
+   callback.searchParams.set("next", safeNext(nextPath));
+   if(mode === "signup") callback.searchParams.set("terms", "1");
+   const{data,error}=await createClient().auth.signInWithOAuth({provider:"google",options:{redirectTo:callback.toString(),queryParams:{prompt:"select_account"},skipBrowserRedirect:true}});
    if(error)throw error;
    if(!data.url)throw new Error("Google did not return an authorization URL. Check that the Google provider is enabled in Supabase.");
    window.location.assign(data.url);
-  }catch{setMessage("Google sign-in was canceled or failed. Please try again.");setBusy(false);}
+  }catch(err){
+   const detail = err instanceof Error ? err.message : "Google sign-in could not start.";
+   setMessage(detail);
+   setBusy(false);
+  }
  }
  return <main className="auth-wrap"><section className="auth-card">
   <Brand />

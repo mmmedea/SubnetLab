@@ -10,27 +10,32 @@ function safeNext(value: string | null) {
 
 export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url);
+  // Production OAuth must finish on the canonical app host, never the
+  // Supabase Site URL fallback or a stale Vercel preview hostname.
+  const appOrigin = requestUrl.hostname === "localhost" || requestUrl.hostname === "127.0.0.1"
+    ? requestUrl.origin
+    : "https://subnetlab.vercel.app";
   const code = requestUrl.searchParams.get("code");
   const next = safeNext(requestUrl.searchParams.get("next"));
   const providerError = requestUrl.searchParams.get("error");
   const providerDescription = requestUrl.searchParams.get("error_description") || providerError;
 
   if (providerError) {
-    const failed = new URL("/login", requestUrl.origin);
+    const failed = new URL("/login", appOrigin);
     failed.searchParams.set("error", "oauth_callback");
     if (providerDescription) failed.searchParams.set("reason", providerDescription.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 220));
     return NextResponse.redirect(failed);
   }
-  if (!code) return NextResponse.redirect(new URL("/login?error=oauth_callback", requestUrl.origin));
+  if (!code) return NextResponse.redirect(new URL("/login?error=oauth_callback", appOrigin));
 
   let config;
   try {
     config = getSupabaseConfig();
   } catch {
-    return NextResponse.redirect(new URL("/login?error=auth_unavailable", requestUrl.origin));
+    return NextResponse.redirect(new URL("/login?error=auth_unavailable", appOrigin));
   }
 
-  const response = NextResponse.redirect(new URL(next, requestUrl.origin));
+  const response = NextResponse.redirect(new URL(next, appOrigin));
   const supabase = createServerClient(config.url, config.key, {
     cookies: {
       getAll: () => request.cookies.getAll(),
@@ -51,14 +56,14 @@ export async function GET(request: NextRequest) {
     const acceptedAt = new Date().toISOString();
     const { data: userData, error: consentError } = await supabase.auth.updateUser({ data: { terms_accepted_at: acceptedAt } });
     if (consentError || !userData.user) {
-      const failed = NextResponse.redirect(new URL("/login?error=oauth_callback&reason=consent_record_failed", requestUrl.origin));
+      const failed = NextResponse.redirect(new URL("/login?error=oauth_callback&reason=consent_record_failed", appOrigin));
       response.cookies.getAll().forEach((cookie) => failed.cookies.set(cookie));
       return failed;
     }
   }
 
   if (exchangeError) {
-    const failedUrl = new URL("/login", requestUrl.origin);
+    const failedUrl = new URL("/login", appOrigin);
     failedUrl.searchParams.set("error", "oauth_callback");
     failedUrl.searchParams.set("reason", exchangeError.message.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 220));
     const failed = NextResponse.redirect(failedUrl);
@@ -67,5 +72,6 @@ export async function GET(request: NextRequest) {
   }
 
   response.headers.set("Cache-Control", "private, no-store");
+  response.headers.set("Referrer-Policy", "same-origin");
   return response;
 }
