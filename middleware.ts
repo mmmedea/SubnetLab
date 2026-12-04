@@ -31,6 +31,17 @@ export async function middleware(req: NextRequest) {
 
     // Validate the session with Supabase. Never trust the cookie payload alone.
     const { data: { user }, error } = await supabase.auth.getUser();
+    // Google OAuth verifies identity and email with the provider. Do not route
+    // verified Google sessions through the local-password/email-OTP gates:
+    // begin_email_otp_challenge intentionally requires a password AMR.
+    const linkedProviders = Array.isArray(user?.app_metadata?.providers)
+      ? user.app_metadata.providers
+      : [];
+    const isGoogleUser = Boolean(
+      user &&
+      (user.app_metadata?.provider === "google" || linkedProviders.includes("google")) &&
+      user.email_confirmed_at
+    );
     if (isProtected && (error || !user)) {
       const target = new URL("/login", req.url);
       target.searchParams.set("next", path + req.nextUrl.search);
@@ -39,7 +50,7 @@ export async function middleware(req: NextRequest) {
       redirect.headers.set("Cache-Control", "private, no-store");
       return redirect;
     }
-    if (isProtected && user) {
+    if (isProtected && user && !isGoogleUser) {
       const { data: securityProfile, error: securityProfileError } = await supabase
         .from("profiles")
         .select("password_configured_at")
@@ -54,7 +65,7 @@ export async function middleware(req: NextRequest) {
         return redirect;
       }
     }
-    if (isProtected && user) {
+    if (isProtected && user && !isGoogleUser) {
       const { data: emailOtpVerified, error: emailOtpError } = await supabase.rpc("is_email_otp_session_verified");
       if (emailOtpError || !emailOtpVerified) {
         const target = new URL("/verify-email", req.url);
