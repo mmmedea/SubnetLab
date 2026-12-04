@@ -120,12 +120,19 @@ export default function AuthForm({mode,searchParams}:{mode:"login"|"signup";sear
  async function google(){
   setBusy(true);setMessage("");
   try{
-   // Always send production OAuth through the canonical SubnetLab domain.
-   // This prevents Supabase from returning users to an outdated Site URL or
-   // a deployment preview instead of the current workspace.
-   const oauthOrigin = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
-    ? window.location.origin
-    : "https://subnetlab.vercel.app";
+   // PKCE stores its code verifier in browser storage scoped to the current
+   // origin. Starting OAuth on a Vercel preview/alias and returning to the
+   // canonical production hostname loses that verifier and causes
+   // "code challenge does not match previously saved code verifier".
+   // Move to the canonical production auth page BEFORE creating the OAuth
+   // transaction so both the verifier and callback use the same origin.
+   const isLocal = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+   const oauthOrigin = isLocal ? window.location.origin : "https://subnetlab.vercel.app";
+   if (!isLocal && window.location.origin !== oauthOrigin) {
+    const canonicalAuthPage = new URL(window.location.pathname + window.location.search, oauthOrigin);
+    window.location.replace(canonicalAuthPage.toString());
+    return;
+   }
    const callback = new URL("/auth/callback", oauthOrigin);
    callback.searchParams.set("next", safeNext(nextPath));
    if(mode === "signup") callback.searchParams.set("terms", "1");
