@@ -1,4 +1,7 @@
 import {redirect} from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
+import {UserRound} from "lucide-react";
 import {createClient} from "@/utils/supabase/server";
 import WorkspaceSidebar from "@/components/workspace/WorkspaceSidebar";
 import UserProfileProvider from "@/components/workspace/UserProfileProvider";
@@ -19,5 +22,5 @@ export default async function WorkspaceLayout({children}:{children:React.ReactNo
   emailConfirmed:Boolean(user.email_confirmed_at),
   identities:user.identities??[]
  };
- return <UserProfileProvider initialProfile={initialProfile}><div className="shell"><WorkspaceSidebar/><main className="workspace-main"><div className="topline"><span>WORKSPACE / NETWORK OPERATIONS</span><span className="session-indicator">{initialProfile.displayName||initialProfile.username||initialProfile.email}</span></div>{children}</main></div></UserProfileProvider>;
+ return <UserProfileProvider initialProfile={initialProfile}><div className="shell"><WorkspaceSidebar/><main className="workspace-main"><div className="topline"><span>WORKSPACE / NETWORK OPERATIONS</span><Link href="/settings" className="session-profile-link" aria-label="Open profile optimization" title="Profile optimization">{initialProfile.avatarUrl?<Image src={initialProfile.avatarUrl} alt="" width={36} height={36} unoptimized className="session-avatar"/>:<span className="session-avatar session-avatar-fallback"><UserRound size={17}/></span>}</Link></div>{children}</main></div></UserProfileProvider>;
 }

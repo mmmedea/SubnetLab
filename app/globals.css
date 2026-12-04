@@ -453,3 +453,11 @@ html[data-theme="light"] .settings-modal{background:#fff}html[data-theme="light"
   .planner-save-actions .input {grid-column:auto}
   .planner-save-actions .button {min-height:50px}
 }
+
+
+/* Signed-in profile shortcut */
+.session-profile-link{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;flex:none;border:1px solid rgba(85,223,242,.32);border-radius:50%;overflow:hidden;background:linear-gradient(145deg,rgba(53,231,255,.16),rgba(155,107,255,.16));box-shadow:0 0 0 3px rgba(85,223,242,.055);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.session-profile-link:hover{border-color:var(--neon-cyan);box-shadow:0 0 0 4px rgba(53,231,255,.12),0 0 22px rgba(53,231,255,.16);transform:translateY(-1px)}
+.session-profile-link:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.session-avatar{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+.session-avatar-fallback{color:var(--neon-cyan);display:inline-flex;align-items:center;justify-content:center}
