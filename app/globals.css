@@ -599,3 +599,10 @@ html[data-theme="light"] .settings-modal{background:#fff}html[data-theme="light"
 :root[data-theme="light"] .settings-danger:hover{color:#991b1b;background:#fff1f2;border-color:#e5aab0}
 :root[data-theme="light"] .settings-modal-backdrop{background:rgba(23,35,55,.34)}
 :root[data-theme="light"] .settings-toast{color:#075e68;background:#eaf5f6;border-color:#b9dfe2}
+
+
+/* Theme-aware SubnetLab wordmark: retain the blue accent in both themes. */
+:root .brand .brand-word{color:#f4f8ff}
+:root .brand .brand-word span{color:#568cff}
+:root[data-theme="light"] .brand .brand-word{color:#111827!important}
+:root[data-theme="light"] .brand .brand-word span{color:#2563eb!important}
