@@ -1,8 +1,8 @@
 export type Block={name:string;hosts:number;prefix:number;network:string;mask:string;wildcard:string;first:string;last:string;broadcast:string;total:bigint;start:bigint;end:bigint};
 const MAX=0xffffffffn;
-export function parseIPv4(s:string):bigint{const p=s.trim().split(".");if(p.length!==4||p.some(x=>!/^\\d{1,3}$/.test(x)||Number(x)>255))throw Error("Enter a valid IPv4 address.");return p.reduce((n,x)=>(n<<8n)|BigInt(Number(x)),0n);}
+export function parseIPv4(s:string):bigint{const p=s.trim().split(".");if(p.length!==4||p.some(x=>!/^\d{1,3}$/.test(x)||Number(x)>255))throw Error("Enter a valid IPv4 address.");return p.reduce((n,x)=>(n<<8n)|BigInt(Number(x)),0n);}
 export function formatIPv4(n:bigint):string{if(n<0n||n>MAX)throw Error("IPv4 address out of range.");return [24n,16n,8n,0n].map(s=>Number((n>>s)&255n)).join(".");}
-export function details(cidr:string){const m=/^(.*)\\/(\\d{1,2})$/.exec(cidr.trim());if(!m)throw Error("Use CIDR notation, e.g. 192.168.10.0/24.");const prefix=Number(m[2]);if(prefix>32)throw Error("Prefix must be /0 through /32.");const ip=parseIPv4(m[1]),total=1n<<BigInt(32-prefix),start=ip/total*total,end=start+total-1n,mask=prefix===0?0n:(MAX<<BigInt(32-prefix))&MAX,usable=prefix===32?1n:prefix===31?2n:total-2n;return {network:formatIPv4(start),prefix,mask:formatIPv4(mask),wildcard:formatIPv4(MAX^mask),broadcast:formatIPv4(end),first:formatIPv4(prefix>=31?start:start+1n),last:formatIPv4(prefix>=31?end:end-1n),total,usable,start,end};}
+export function details(cidr:string){const m=/^(.*)\/(\d{1,2})$/.exec(cidr.trim());if(!m)throw Error("Use CIDR notation, e.g. 192.168.10.0/24.");const prefix=Number(m[2]);if(prefix>32)throw Error("Prefix must be /0 through /32.");const ip=parseIPv4(m[1]),total=1n<<BigInt(32-prefix),start=ip/total*total,end=start+total-1n,mask=prefix===0?0n:(MAX<<BigInt(32-prefix))&MAX,usable=prefix===32?1n:prefix===31?2n:total-2n;return {network:formatIPv4(start),prefix,mask:formatIPv4(mask),wildcard:formatIPv4(MAX^mask),broadcast:formatIPv4(end),first:formatIPv4(prefix>=31?start:start+1n),last:formatIPv4(prefix>=31?end:end-1n),total,usable,start,end};}
 export function binary(ip:string){return ip.split(".").map(v=>Number(v).toString(2).padStart(8,"0")).join(".");}
 export function vlsm(cidr:string,requirements:{name:string;hosts:number}[]):Block[]{
   const base=details(cidr);
@@ -31,7 +31,7 @@ export function vlsm(cidr:string,requirements:{name:string;hosts:number}[]):Bloc
     const end=start+r.size-1n;
     if(start<base.start||end>base.end){
       const available=start>base.end?0n:base.end-start+1n;
-      throw Error(`Insufficient IPv4 address space: "${r.name}" needs a /${r.prefix} block (${r.size.toString()} addresses), but only ${available.toString()} aligned addresses remain in ${base.network}/${base.prefix}. Reduce the host requirements or use a larger parent network.`);
+      throw Error(\`Insufficient IPv4 address space: "\${r.name}" needs a /\${r.prefix} block (\${r.size.toString()} addresses), but only \${available.toString()} aligned addresses remain in \${base.network}/\${base.prefix}. Reduce the host requirements or use a larger parent network.\`);
     }
     const d=details(formatIPv4(start)+"/"+r.prefix);
     blocks.push({name:r.name,hosts:r.hosts,prefix:r.prefix,network:d.network,mask:d.mask,wildcard:d.wildcard,first:d.first,last:d.last,broadcast:d.broadcast,total:d.total,start:d.start,end:d.end});
