@@ -31,7 +31,7 @@ export function vlsm(cidr:string,requirements:{name:string;hosts:number}[]):Bloc
     const end=start+r.size-1n;
     if(start<base.start||end>base.end){
       const available=start>base.end?0n:base.end-start+1n;
-      throw Error(\`Insufficient IPv4 address space: "\${r.name}" needs a /\${r.prefix} block (\${r.size.toString()} addresses), but only \${available.toString()} aligned addresses remain in \${base.network}/\${base.prefix}. Reduce the host requirements or use a larger parent network.\`);
+      throw Error("Insufficient IPv4 address space: \"" + r.name + "\" needs a /" + r.prefix + " block (" + r.size.toString() + " addresses), but only " + available.toString() + " aligned addresses remain in " + base.network + "/" + base.prefix + ". Reduce the host requirements or use a larger parent network.");
     }
     const d=details(formatIPv4(start)+"/"+r.prefix);
     blocks.push({name:r.name,hosts:r.hosts,prefix:r.prefix,network:d.network,mask:d.mask,wildcard:d.wildcard,first:d.first,last:d.last,broadcast:d.broadcast,total:d.total,start:d.start,end:d.end});
